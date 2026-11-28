@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="it" data-mode="sera" data-built="sera">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Appartamenti · Residenza Salvano</title>
+<meta name="description" content="Planimetrie e disponibilità degli appartamenti della Residenza Salvano.">
+<script>document.documentElement.classList.add('js');try{var m=localStorage.getItem('salvano-mode');if(m==='giorno'||m==='sera')document.documentElement.setAttribute('data-mode',m)}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&family=Hanken+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Vai al contenuto</a>
+<header class="nav" id="nav">
+  <a class="brand" href="index.html"><span class="brand__mark">S</span><span class="brand__name">Residenza Salvano<small>San Pietro Vecchio · Fermo</small></span></a>
+  <div class="dn" role="group" aria-label="Immagini di giorno o di sera"><button type="button" data-dn="giorno" aria-pressed="false">Giorno</button><button type="button" data-dn="sera" aria-pressed="true">Sera</button></div>
+  <button class="nav__toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav class="nav__menu" id="menu" aria-label="Principale"><a href="index.html">La residenza</a><a href="appartamenti.html" aria-current="page">Appartamenti</a><a href="galleria.html">Galleria</a><a href="finiture.html">Finiture</a><a href="posizione.html">Posizione</a><a href="contatti.html">Contatti</a></nav>
+</header>
+<main id="main">
+
+<section class="sec">
+  <div class="wrap"><p class="kicker">Disponibilità</p><h2 class="h2">Nove appartamenti su tre piani</h2>
+  <div class="prose"><p>Planimetrie dai disegni di progetto. Superfici lorde indicative, calcolate dai disegni; balconi, terrazzi e giardini esclusi. Appartamenti 4, 5, 6 e 8 venduti.</p></div>
+  <div class="filters" role="group" aria-label="Filtra"><button data-f="all" aria-pressed="true">Tutti</button><button data-f="disponibile" aria-pressed="false">Disponibili</button>
+  <button data-f="PT" aria-pressed="false">Piano terra</button><button data-f="P1" aria-pressed="false">Piano primo</button><button data-f="P2" aria-pressed="false">Piano secondo</button></div>
+  <div class="tablewrap"><table class="table"><thead><tr><th>N.</th><th>Piano</th><th>Posizione</th><th>Sup. lorda</th><th>Stato</th><th></th></tr></thead><tbody><tr data-status="disponibile" data-floor="PT"><td><b>1</b></td><td>Piano terra</td><td>lato destro</td>
+<td>81 m²</td><td><span class="st st--disponibile">Disponibile</span></td>
+<td><a href="#app-1">Planimetria</a></td></tr><tr data-status="disponibile" data-floor="PT"><td><b>2</b></td><td>Piano terra</td><td>centrale, fronte strada</td>
+<td>43 m²</td><td><span class="st st--disponibile">Disponibile</span></td>
+<td><a href="#app-2">Planimetria</a></td></tr><tr data-status="disponibile" data-floor="PT"><td><b>3</b></td><td>Piano terra</td><td>lato sinistro</td>
+<td>92 m²</td><td><span class="st st--disponibile">Disponibile</span></td>
+<td><a href="#app-3">Planimetria</a></td></tr><tr data-status="venduto" data-floor="P1"><td><b>4</b></td><td>Piano primo</td><td>lato destro</td>
+<td>81 m²</td><td><span class="st st--venduto">Venduto</span></td>
+<td><a href="#app-4">Planimetria</a></td></tr><tr data-status="venduto" data-floor="P1"><td><b>5</b></td><td>Piano primo</td><td>centrale, fronte strada</td>
+<td>52 m²</td><td><span class="st st--venduto">Venduto</span></td>
+<td><a href="#app-5">Planimetria</a></td></tr><tr data-status="venduto" data-floor="P1"><td><b>6</b></td><td>Piano primo</td><td>lato sinistro</td>
+<td>81 m²</td><td><span class="st st--venduto">Venduto</span></td>
+<td><a href="#app-6">Planimetria</a></td></tr><tr data-status="disponibile" data-floor="P2"><td><b>7</b></td><td>Piano secondo</td><td>lato destro</td>
+<td>49 m²</td><td><span class="st st--disponibile">Disponibile</span></td>
+<td><a href="#app-7">Planimetria</a></td></tr><tr data-status="venduto" data-floor="P2"><td><b>8</b></td><td>Piano secondo</td><td>centrale, fronte strada</td>
+<td>73 m²</td><td><span class="st st--venduto">Venduto</span></td>
+<td><a href="#app-8">Planimetria</a></td></tr><tr data-status="disponibile" data-floor="P2"><td><b>9</b></td><td>Piano secondo</td><td>lato sinistro</td>
+<td>94 m²</td><td><span class="st st--disponibile">Disponibile</span></td>
+<td><a href="#app-9">Planimetria</a></td></tr></tbody></table></div>
+  <p class="table__dl"><button type="button" class="link" id="dl-csv">Scarica la tabella (CSV)</button></p></div>
+</section>
+<section class="sec sec--tint" id="piani"><div class="wrap"><p class="kicker">Piani</p><h2 class="h2">Piante dei piani</h2><div class="floors lb" id="gal-floors"><a class="floor gal__item" href="assets/plans/PT.svg" data-pswp-width="1816" data-pswp-height="1280"><img src="assets/plans/PT.svg" width="908" height="640" alt="Piano terra" loading="lazy"><span>Piano terra</span></a><a class="floor gal__item" href="assets/plans/P1.svg" data-pswp-width="1816" data-pswp-height="1280"><img src="assets/plans/P1.svg" width="908" height="640" alt="Piano primo" loading="lazy"><span>Piano primo</span></a><a class="floor gal__item" href="assets/plans/P2.svg" data-pswp-width="1816" data-pswp-height="1280"><img src="assets/plans/P2.svg" width="908" height="640" alt="Piano secondo" loading="lazy"><span>Piano secondo</span></a></div></div></section>
+<section class="sec"><div class="wrap apts"><article class="apt" id="app-1" data-status="disponibile" data-floor="PT">
+  <div class="apt__plan lb" id="gal-plan-1"><a class="gal__item" href="assets/plans/apt-1.svg" data-pswp-width="1128" data-pswp-height="1668"><img src="assets/plans/apt-1.svg" width="564" height="834" alt="Planimetria appartamento 1" loading="lazy"></a></div>
+  <div class="apt__info"><p class="kicker">Piano terra · lato destro</p><h3 class="apt__title">Appartamento 1</h3>
+    <dl class="apt__dl"><div><dt>Superficie lorda</dt><dd>81 m² <small>indicativa</small></dd></div>
+    <div><dt>Locali</dt><dd><span class="tbc">da confermare</span></dd></div><div><dt>Spazi esterni</dt><dd><span class="tbc">da confermare</span></dd></div><div><dt>Prezzo</dt><dd><span class="tbc">da confermare</span></dd></div></dl>
+    <p><span class="st st--disponibile">Disponibile</span> <a class="btn btn--sm" href="contatti.html?app=1">Richiedi info</a></p>
+    
+  </div>
+</article><article class="apt" id="app-2" data-status="disponibile" data-floor="PT">
+  <div class="apt__plan lb" id="gal-plan-2"><a class="gal__item" href="assets/plans/apt-2.svg" data-pswp-width="1068" data-pswp-height="948"><img src="assets/plans/apt-2.svg" width="534" height="474" alt="Planimetria appartamento 2" loading="lazy"></a></div>
+  <div class="apt__info"><p class="kicker">Piano terra · centrale, fronte strada</p><h3 class="apt__title">Appartamento 2</h3>
+    <dl class="apt__dl"><div><dt>Superficie lorda</dt><dd>43 m² <small>indicativa</small></dd></div>
+    <div><dt>Locali</dt><dd><span class="tbc">da confermare</span></dd></div><div><dt>Spazi esterni</dt><dd><span class="tbc">da confermare</span></dd></div><div><dt>Prezzo</dt><dd><span class="tbc">da confermare</span></dd></div></dl>
+    <p><span class="st st--disponibile">Disponibile</span> <a class="btn btn--sm" href="contatti.html?app=2">Richiedi info</a></p>
+    
+  </div>
+</article><article class="apt" id="app-3" data-status="disponibile" data-floor="PT">
+  <div class="apt__plan lb" id="gal-plan-3"><a class="gal__item" href="assets/plans/apt-3.svg" data-pswp-width="1128" data-pswp-height="1668"><img src="assets/plans/apt-3.svg" width="564" height="834" alt="Planimetria appartamento 3" loading="lazy"></a></div>
+  <div class="apt__info"><p class="kicker">Piano terra · lato sinistro</p><h3 class="apt__title">Appartamento 3</h3>
+    <dl class="apt__dl"><div><dt>Superficie lorda</dt><dd>92 m² <small>indicativa</small></dd></div>
+    <div><dt>Locali</dt><dd><span class="tbc">da confermare</span></dd></div><div><dt>Spazi esterni</dt><dd><span class="tbc">da confermare</span></dd></div><div><dt>Prezzo</dt><dd><span class="tbc">da confermare</span></dd></div></dl>
+    <p><span class="st st--disponibile">Disponibile</span> <a class="btn btn--sm" href="contatti.html?app=3">Richiedi info</a></p>
+    
+  </div>
+</article><article class="apt apt--sold" id="app-4" data-status="venduto" data-floor="P1">
+  <div class="apt__plan lb" id="gal-plan-4"><a class="gal__item" href="assets/plans/apt-4.svg" data-pswp-width="1128" data-pswp-height="1668"><img src="assets/plans/apt-4.svg" width="564" height="834" alt="Planimetria appartamento 4" loading="lazy"></a></div>
+  <div class="apt__info"><p class="kicker">Piano primo · lato destro</p><h3 class="apt__title">Appartamento 4</h3>
+    <dl class="apt__dl"><div><dt>Superficie lorda</dt><dd>81 m² <small>indicativa</small></dd></div>
+    <div><dt>Locali</dt><dd><span class="tbc">da confermare</span></dd></div><div><dt>Spazi esterni</dt><dd><span class="tbc">da confermare</span></dd></div><div><dt>Prezzo</dt><dd>—</dd></div></dl>
+    <p><span class="st st--venduto">Venduto</span></p>
+    
+  </div>
+</article><article class="apt apt--sold" id="app-5" data-status="venduto" data-floor="P1">
+  <div class="apt__plan lb" id="gal-plan-5"><a class="gal__item" href="assets/plans/apt-5.svg" data-pswp-width="1236" data-pswp-height="948"><img src="assets/plans/apt-5.svg" width="618" height="474" alt="Planimetria appartamento 5" loading="lazy"></a></div>
+  <div class="apt__info"><p class="kicker">Piano primo · centrale, fronte strada</p><h3 class="apt__title">Appartamento 5</h3>
+    <dl class="apt__dl"><div><dt>Superficie lorda</dt><dd>52 m² <small>indicativa</small></dd></div>
+    <div><dt>Locali</dt><dd><span class="tbc">da confermare</span></dd></div><div><dt>Spazi esterni</dt><dd><span class="tbc">da confermare</span></dd></div><div><dt>Prezzo</dt><dd>—</dd></div></dl>
+    <p><span class="st st--venduto">Venduto</span></p>
+    
+  </div>
+</article><article class="apt apt--sold" id="app-6" data-status="venduto" data-floor="P1">
+  <div class="apt__plan lb" id="gal-plan-6"><a class="gal__item" href="assets/plans/apt-6.svg" data-pswp-width="1128" data-pswp-height="1668"><img src="assets/plans/apt-6.svg" width="564" height="834" alt="Planimetria appartamento 6" loading="lazy"></a></div>
+  <div class="apt__info"><p class="kicker">Piano primo · lato sinistro</p><h3 class="apt__title">Appartamento 6</h3>
+    <dl class="apt__dl"><div><dt>Superficie lorda</dt><dd>81 m² <small>indicativa</small></dd></div>
+    <div><dt>Locali</dt><dd><span class="tbc">da confermare</span></dd></div><div><dt>Spazi esterni</dt><dd><span class="tbc">da confermare</span></dd></div><div><dt>Prezzo</dt><dd>—</dd></div></dl>
+    <p><span class="st st--venduto">Venduto</span></p>
+    
+  </div>
+</article><article class="apt" id="app-7" data-status="disponibile" data-floor="P2">
+  <div class="apt__plan lb" id="gal-plan-7"><a class="gal__item" href="assets/plans/apt-7.svg" data-pswp-width="1128" data-pswp-height="960"><img src="assets/plans/apt-7.svg" width="564" height="480" alt="Planimetria appartamento 7" loading="lazy"></a></div>
+  <div class="apt__info"><p class="kicker">Piano secondo · lato destro</p><h3 class="apt__title">Appartamento 7</h3>
+    <dl class="apt__dl"><div><dt>Superficie lorda</dt><dd>49 m² <small>indicativa</small></dd></div>
+    <div><dt>Locali</dt><dd><span class="tbc">da confermare</span></dd></div><div><dt>Spazi esterni</dt><dd><span class="tbc">da confermare</span></dd></div><div><dt>Prezzo</dt><dd><span class="tbc">da confermare</span></dd></div></dl>
+    <p><span class="st st--disponibile">Disponibile</span> <a class="btn btn--sm" href="contatti.html?app=7">Richiedi info</a></p>
+    
+  </div>
+</article><article class="apt apt--sold" id="app-8" data-status="venduto" data-floor="P2">
+  <div class="apt__plan lb" id="gal-plan-8"><a class="gal__item" href="assets/plans/apt-8.svg" data-pswp-width="1668" data-pswp-height="948"><img src="assets/plans/apt-8.svg" width="834" height="474" alt="Planimetria appartamento 8" loading="lazy"></a></div>
+  <div class="apt__info"><p class="kicker">Piano secondo · centrale, fronte strada</p><h3 class="apt__title">Appartamento 8</h3>
+    <dl class="apt__dl"><div><dt>Superficie lorda</dt><dd>73 m² <small>indicativa</small></dd></div>
+    <div><dt>Locali</dt><dd><span class="tbc">da confermare</span></dd></div><div><dt>Spazi esterni</dt><dd><span class="tbc">da confermare</span></dd></div><div><dt>Prezzo</dt><dd>—</dd></div></dl>
+    <p><span class="st st--venduto">Venduto</span></p>
+    
+  </div>
+</article><article class="apt" id="app-9" data-status="disponibile" data-floor="P2">
+  <div class="apt__plan lb" id="gal-plan-9"><a class="gal__item" href="assets/plans/apt-9.svg" data-pswp-width="1128" data-pswp-height="1668"><img src="assets/plans/apt-9.svg" width="564" height="834" alt="Planimetria appartamento 9" loading="lazy"></a></div>
+  <div class="apt__info"><p class="kicker">Piano secondo · lato sinistro</p><h3 class="apt__title">Appartamento 9</h3>
+    <dl class="apt__dl"><div><dt>Superficie lorda</dt><dd>94 m² <small>indicativa</small></dd></div>
+    <div><dt>Locali</dt><dd><span class="tbc">da confermare</span></dd></div><div><dt>Spazi esterni</dt><dd><span class="tbc">da confermare</span></dd></div><div><dt>Prezzo</dt><dd><span class="tbc">da confermare</span></dd></div></dl>
+    <p><span class="st st--disponibile">Disponibile</span> <a class="btn btn--sm" href="contatti.html?app=9">Richiedi info</a></p>
+    
+  </div>
+</article></div></section>
+</main>
+<footer class="foot">
+  <div class="foot__in">
+    <div><p class="foot__name">Residenza Salvano</p><p>Via Campo delle Legioni Romane · San Pietro Vecchio · Fermo (FM)</p></div>
+    <div><p>Contatti vendita: <span class="tbc">da confermare</span></p><p>Costruttore: Tomassini Costruzioni <span class="tbc">dicitura da confermare</span></p></div>
+    <div class="foot__legal"><p>Immagini di progetto e planimetrie hanno carattere illustrativo e non costituiscono elemento contrattuale. Superfici indicative calcolate dai disegni di progetto.</p></div>
+  </div>
+</footer>
+<script src="js/site.js" defer></script>
+</body>
+</html>

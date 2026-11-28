@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="it" data-mode="sera" data-built="sera">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Contatti · Residenza Salvano</title>
+<meta name="description" content="Contatti e richieste per la Residenza Salvano.">
+<script>document.documentElement.classList.add('js');try{var m=localStorage.getItem('salvano-mode');if(m==='giorno'||m==='sera')document.documentElement.setAttribute('data-mode',m)}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&family=Hanken+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Vai al contenuto</a>
+<header class="nav" id="nav">
+  <a class="brand" href="index.html"><span class="brand__mark">S</span><span class="brand__name">Residenza Salvano<small>San Pietro Vecchio · Fermo</small></span></a>
+  <div class="dn" role="group" aria-label="Immagini di giorno o di sera"><button type="button" data-dn="giorno" aria-pressed="false">Giorno</button><button type="button" data-dn="sera" aria-pressed="true">Sera</button></div>
+  <button class="nav__toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav class="nav__menu" id="menu" aria-label="Principale"><a href="index.html">La residenza</a><a href="appartamenti.html">Appartamenti</a><a href="galleria.html">Galleria</a><a href="finiture.html">Finiture</a><a href="posizione.html">Posizione</a><a href="contatti.html" aria-current="page">Contatti</a></nav>
+</header>
+<main id="main">
+
+<section class="sec"><div class="wrap grid2">
+  <div><p class="kicker">Contatti</p><h2 class="h2">Richiedi informazioni</h2><div class="prose"><p>Telefono ed email dell'ufficio vendite: <span class="tbc">da confermare</span>.</p></div></div>
+  <form class="form" id="form" data-email="" novalidate>
+    <label>Nome<input name="nome" required autocomplete="name"></label>
+    <label>Email<input name="email" type="email" required autocomplete="email"></label>
+    <label>Telefono<input name="tel" type="tel" autocomplete="tel"></label>
+    <label>Appartamento<select name="app"><option value="">Qualsiasi</option><option value="1">Appartamento 1 · Piano terra</option><option value="2">Appartamento 2 · Piano terra</option><option value="3">Appartamento 3 · Piano terra</option><option value="7">Appartamento 7 · Piano secondo</option><option value="9">Appartamento 9 · Piano secondo</option></select></label>
+    <label class="form__wide">Messaggio<textarea name="msg" rows="4"></textarea></label>
+    <p class="form__wide form__note">Il modulo apre il programma di posta. Indirizzo di destinazione <span class="tbc">da confermare</span>.</p>
+    <button class="btn" type="submit">Invia richiesta</button>
+  </form></div></section>
+</main>
+<footer class="foot">
+  <div class="foot__in">
+    <div><p class="foot__name">Residenza Salvano</p><p>Via Campo delle Legioni Romane · San Pietro Vecchio · Fermo (FM)</p></div>
+    <div><p>Contatti vendita: <span class="tbc">da confermare</span></p><p>Costruttore: Tomassini Costruzioni <span class="tbc">dicitura da confermare</span></p></div>
+    <div class="foot__legal"><p>Immagini di progetto e planimetrie hanno carattere illustrativo e non costituiscono elemento contrattuale. Superfici indicative calcolate dai disegni di progetto.</p></div>
+  </div>
+</footer>
+<script src="js/site.js" defer></script>
+</body>
+</html>
