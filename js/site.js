@@ -1,4 +1,5 @@
-// Residenza Salvano: mobile menu, day / evening switch, gallery tabs, apartment filter, CSV download, enquiry form (mailto), lightbox, reveal.
+// Residenza Salvano: mobile menu, day / evening switch, videos (hero loops, film with chapters, drive-in), gallery tabs, apartment filter,
+// CSV download, enquiry form (mailto), lightbox, reveal.
 (() => {
   const root = document.documentElement;
   const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
@@ -23,13 +24,11 @@
       if (!el.hasAttribute("data-giorno-cap")) el.setAttribute("data-giorno-cap", el.textContent);
       el.textContent = el.getAttribute(mode === "sera" ? "data-sera-cap" : "data-giorno-cap");
     });
-    $$("video[data-sera-src]").forEach(v => {
-      const at = v.currentTime, playing = !v.paused;
-      swap(v, "poster", "poster", mode); swap(v, "src", "src", mode);
-      v.addEventListener("loadedmetadata", () => { try { v.currentTime = at; } catch (e) {} if (playing) v.play().catch(() => {}); }, { once: true });
-    });
+    // videos keep the file of each mode in data-src / data-sera-src / data-giorno-src; the video block below reloads the ones already loaded
+    $$("video[data-sera-src]").forEach(v => { swap(v, "poster", "poster", mode); swap(v, "data-src", "src", mode); });
     $$("[data-dn-only]").forEach(el => { el.hidden = el.getAttribute("data-dn-only") !== mode; });
     try { localStorage.setItem("salvano-mode", mode); } catch (e) {}
+    document.dispatchEvent(new CustomEvent("salvano:mode", { detail: mode }));
   };
   if (dnBtns.length) {
     dnBtns.forEach(b => b.addEventListener("click", () => applyMode(b.dataset.dn)));
@@ -38,9 +37,125 @@
     if (cur !== built) applyMode(cur);
   }
 
-  // hero loop: respect reduced motion
-  const loop = document.querySelector(".hero__film");
-  if (loop && matchMedia("(prefers-reduced-motion: reduce)").matches) { loop.removeAttribute("autoplay"); loop.pause(); }
+  // videos: H.264 mp4, src set only when needed; reduced motion / data saver -> loops stay on their still
+  {
+    const lite = matchMedia("(prefers-reduced-motion: reduce)").matches || !!(navigator.connection && navigator.connection.saveData);
+    const play = v => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+    const load = v => { if (v.getAttribute("src") !== v.dataset.src) { v.src = v.dataset.src; v.preload = "auto"; } };
+    const loaded = v => !!v.getAttribute("src");
+    // reload after the day / evening switch; "keep" = same camera path (film, drive-in): stay at the same moment
+    // a quick second switch before the new file is ready keeps the first record (v._sw): one listener, the moment and play state survive
+    const reload = (v, keep) => {
+      if (!loaded(v) || v.getAttribute("src") === v.dataset.src) return;
+      if (!v._sw) {
+        v._sw = { at: v.currentTime, was: !v.paused };
+        v.addEventListener("loadedmetadata", () => {
+          const s = v._sw; v._sw = null;
+          if (keep) { try { v.currentTime = s.at; } catch (e) {} }
+          if (s.was) play(v);
+        }, { once: true });
+      }
+      v.src = v.dataset.src;
+    };
+    // loops: load and play while on screen, pause when off screen
+    const onScreen = (v, hold) => {
+      if (!("IntersectionObserver" in window)) return;
+      new IntersectionObserver(es => {
+        if (es[0].isIntersecting) { if (hold && hold()) return; load(v); play(v); } else if (loaded(v)) v.pause();
+      }, { rootMargin: "150px 0px" }).observe(v);
+    };
+    const loops = $$(".hero__film, .chap video");
+    // the loop fades in over its still once playing; a clip that opens from black (data-in = its baked fade, s) only once the picture is up
+    const live = v => {
+      const box = v.closest(".hero__media, .chap"), fin = +v.dataset.in || 0;
+      if (!fin) { v.addEventListener("playing", () => box.classList.add("is-live"), { once: true }); return; }
+      box.classList.remove("is-live");
+      const on = () => { if (v.currentTime >= fin) { box.classList.add("is-live"); v.removeEventListener("timeupdate", on); } };
+      v.addEventListener("timeupdate", on);
+    };
+    loops.forEach(live);
+    document.addEventListener("salvano:mode", () => loops.forEach(v => {
+      if (v.dataset.in && loaded(v) && v.getAttribute("src") !== v.dataset.src) live(v);   // the new file restarts from black: back to the still meanwhile
+      reload(v, false);
+    }));
+    if (!lite) {
+      const hb = $$(".hero__play")[0], hv = $$(".hero__film")[0];
+      $$(".hero__film").forEach(v => onScreen(v, () => v === hv && hb && hb.classList.contains("is-paused")));
+      if (hv && hb) {
+        hv.addEventListener("playing", () => { hb.hidden = false; }, { once: true });
+        hb.addEventListener("click", () => {
+          const stop = !hv.paused; if (stop) hv.pause(); else play(hv);
+          hb.classList.toggle("is-paused", stop); hb.setAttribute("aria-label", stop ? "Riproduci il video" : "Metti in pausa il video");
+        });
+      }
+      $$(".chap video").forEach(v => onScreen(v));
+    }
+
+    // the film: own player, chapter captions over the picture, dip at chapter changes, chapter tiles jump the film
+    const cine = document.getElementById("cine");
+    if (cine) {
+      const q = s => cine.querySelector(s);
+      const cv = q(".cine__v"), cap = q(".cine__cap"), fill = q(".cine__fill"), track = q(".cine__track"), tEl = q(".cine__time"), pp = q(".cine__pp");
+      const chaps = $$(".chap"), CH = chaps.map(b => ({ t: +b.dataset.t, title: b.dataset.title, line: b.dataset.line }));
+      const dur0 = +track.getAttribute("aria-valuemax") || 1;
+      let cur = -1, capTimer = 0;
+      const mmss = x => { x = Math.max(0, Math.floor(x)); return Math.floor(x / 60) + ":" + String(x % 60).padStart(2, "0"); };
+      const ready = fn => { if (cv.readyState >= 1) fn(); else cv.addEventListener("loadedmetadata", fn, { once: true }); };
+      const showCap = i => {
+        const c = CH[i]; if (!c) return;
+        q(".cine__no").textContent = String(i + 1).padStart(2, "0") + " / " + String(CH.length).padStart(2, "0");
+        q(".cine__t").textContent = c.title; q(".cine__l").textContent = c.line;
+        cap.classList.remove("is-on"); void cap.offsetWidth; cap.classList.add("is-on");
+        clearTimeout(capTimer); capTimer = setTimeout(() => cap.classList.remove("is-on"), 5200);
+      };
+      const dip = () => { cine.classList.remove("is-dip"); void cine.offsetWidth; cine.classList.add("is-dip"); };
+      const start = t => { load(cv); cine.classList.add("is-on"); ready(() => { if (t != null) cv.currentTime = t; play(cv); }); };
+      const playPause = () => { if (cv.paused) start(null); else cv.pause(); };
+      q(".cine__play").addEventListener("click", () => start(null));
+      pp.addEventListener("click", playPause);
+      cv.addEventListener("click", playPause);
+      cv.addEventListener("play", () => { cine.classList.add("is-playing"); pp.setAttribute("aria-label", "Pausa"); });
+      cv.addEventListener("pause", () => { cine.classList.remove("is-playing"); pp.setAttribute("aria-label", "Riproduci"); });
+      cv.addEventListener("ended", () => { cine.classList.remove("is-on"); cur = -1; chaps.forEach(b => b.classList.remove("is-active")); });
+      cv.addEventListener("timeupdate", () => {
+        if (cv._sw) return;                                   // day / evening file still loading: keep bar, caption and tile as they are
+        const d = cv.duration || dur0, t = cv.currentTime;
+        let i = 0; CH.forEach((c, k) => { if (t >= c.t) i = k; });
+        fill.style.width = (t / d * 100) + "%"; tEl.textContent = mmss(t) + " / " + mmss(d); track.setAttribute("aria-valuenow", String(Math.round(t)));
+        if (i !== cur) { if (cur !== -1) dip(); cur = i; showCap(i); chaps.forEach((b, k) => b.classList.toggle("is-active", k === i)); }
+      });
+      track.addEventListener("click", e => {
+        const r = track.getBoundingClientRect(), f = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+        load(cv); cine.classList.add("is-on"); ready(() => { cv.currentTime = f * (cv.duration || dur0); });
+      });
+      track.addEventListener("keydown", e => {
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); load(cv); cine.classList.add("is-on"); ready(() => { cv.currentTime += e.key === "ArrowRight" ? 10 : -10; }); }
+      });
+      q(".cine__fs").addEventListener("click", () => {
+        if (document.fullscreenElement) document.exitFullscreen();
+        else if (cine.requestFullscreen) cine.requestFullscreen(); else if (cv.webkitEnterFullscreen) cv.webkitEnterFullscreen();
+      });
+      chaps.forEach(b => b.addEventListener("click", () => {
+        start(+b.dataset.t);
+        window.scrollTo({ top: cine.getBoundingClientRect().top + window.scrollY - 90, behavior: "smooth" });
+      }));
+      $$("[data-watch]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); if (chaps[0]) chaps[0].click(); else start(0); }));
+      document.addEventListener("salvano:mode", () => reload(cv, true));      // the evening film = the same camera path
+      if ("IntersectionObserver" in window)
+        new IntersectionObserver(es => { if (!es[0].isIntersecting && !cv.paused && !document.fullscreenElement) cv.pause(); }, { threshold: 0.15 }).observe(cine);
+    }
+
+    // drive-in: native controls; the file is attached when the block comes near, the switch keeps the moment
+    const dv = document.querySelector(".drive__v");
+    if (dv) {
+      if ("IntersectionObserver" in window) new IntersectionObserver(es => {
+        if (es[0].isIntersecting) { if (!loaded(dv)) { dv.preload = "metadata"; dv.src = dv.dataset.src; } }
+        else if (!dv.paused) dv.pause();
+      }, { rootMargin: "300px 0px" }).observe(dv);
+      else dv.src = dv.dataset.src;
+      document.addEventListener("salvano:mode", () => reload(dv, true));
+    }
+  }
 
   // gallery tabs (hash #esterni / #interni / #planimetrie opens a tab)
   $$(".tabs").forEach(bar => {
