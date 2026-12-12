@@ -169,15 +169,36 @@
     show(want && tabs.includes(want) ? want : tabs[0]);
   });
 
+  // small tab groups (plan views of an apartment; apartments on the home page): [data-tabs] > role=tab buttons, .tp panels
+  $$("[data-tabs]").forEach(g => {
+    const tabs = $$('[role="tab"]', g).filter(t => t.closest("[data-tabs]") === g);
+    if (!tabs.length) return;
+    const show = t => tabs.forEach(x => {
+      const on = x === t; x.setAttribute("aria-selected", String(on)); x.tabIndex = on ? 0 : -1;
+      const p = document.getElementById(x.getAttribute("aria-controls")); if (p) p.classList.toggle("is-on", on);
+    });
+    tabs.forEach((x, i) => {
+      x.addEventListener("click", () => show(x));
+      x.addEventListener("keydown", e => {
+        const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+        if (d) { e.preventDefault(); const n = tabs[(i + d + tabs.length) % tabs.length]; show(n); n.focus(); }
+      });
+    });
+    g.classList.add("tabs-js");
+    show(tabs.find(x => x.getAttribute("aria-selected") === "true") || tabs[0]);
+  });
+
   // apartment filter
   const fb = $$(".filters button");
   fb.forEach(b => b.addEventListener("click", () => {
     fb.forEach(x => x.setAttribute("aria-pressed", String(x === b)));
     const f = b.dataset.f;
-    $$("tr[data-status], .apt").forEach(el => {
+    $$("tr[data-status], .apt, .sold__item").forEach(el => {
       const ok = f === "all" || el.dataset.status === f || el.dataset.floor === f;
       el.classList.toggle("hide", !ok);
     });
+    const sv = document.getElementById("venduti");
+    if (sv) sv.hidden = !$$(".sold__item", sv).some(x => !x.classList.contains("hide"));
   }));
 
   // apartment table as CSV (semicolon separated, opens in Excel with Italian settings)

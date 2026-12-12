@@ -290,3 +290,40 @@ main > .sec:first-child{padding-top:clamp(140px,16vw,210px)}
 .fx__list li{list-style:none}
 @media (max-width:980px){.step__media--pair .gal__item img,.step__media--pair .gal__item:first-child img,.step__media--pair .gal__item:last-child img{aspect-ratio:3/2}}
 @media (max-width:620px){.foot__big{white-space:normal;font-size:clamp(46px,15vw,80px);line-height:.9}}
+/* 12.12 apartments: plan views (3D / drawing), room tiles in the order of a visit, apartment tabs on the home page, sold list, gallery groups */
+.tabs-js .tp:not(.is-on){display:none}
+.pv__tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.pv__tabs button{font:500 10px var(--f2);letter-spacing:.16em;text-transform:uppercase;background:none;color:var(--ink2);border:0;box-shadow:inset 0 0 0 1px var(--line);padding:9px 14px;border-radius:40px;cursor:pointer;transition:background .3s,color .3s}
+.pv__tabs button[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+.pv__img{display:block;background:#fff;box-shadow:0 1px 0 var(--line);overflow:hidden}.pv__img img{width:100%;height:auto}
+.pv__img--svg{background:#f8f8f8;padding:clamp(12px,2vw,24px)}
+.rooms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.2vw,16px)}
+.room{display:block;text-decoration:none}.rooms .gal__item,.rooms .gal__item:nth-child(n){grid-column:auto}
+.room .room__img{display:block;overflow:hidden;padding:0;background:var(--paper2)}
+.room .room__img img{width:100%;aspect-ratio:3/2;object-fit:cover;transition:transform 1.2s var(--ease)}.room:hover .room__img img{transform:scale(1.04)}
+.room .room__cap{display:block;padding:10px 2px 0;background:none;font:300 clamp(17px,1.35vw,21px)/1.25 var(--f1);letter-spacing:0;text-transform:none;color:var(--ink)}
+.apt{display:block;padding:clamp(54px,6vw,96px) 0;border-bottom:1px solid var(--line)}.apts .apt:first-child{padding-top:0}
+.apt__top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:clamp(30px,5vw,80px);align-items:start}
+.apt__plan{background:none;padding:0}
+.apt__act{display:flex;flex-wrap:wrap;align-items:center;gap:14px}.apt__act .btn--sm{margin-left:0}
+.apt__rooms{margin-top:clamp(34px,4vw,56px)}.apt__intcap{margin-bottom:14px}
+.sold{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:clamp(30px,4vw,50px)}
+.sold__item{background:var(--card);padding:16px;box-shadow:0 1px 0 var(--line)}.sold__item.hide{display:none}
+.sold__plan{background:#f8f8f8;padding:10px}.sold__plan img{width:100%;opacity:.55}
+.sold__txt{margin:14px 0 12px}.sold__txt b{display:block;font:300 24px/1.1 var(--f1)}.sold__txt span{font-size:13px;color:var(--ink2)}
+.ax{margin-top:clamp(40px,5vw,70px)}
+.ax__tabs{display:flex;flex-wrap:wrap;gap:0 34px;border-bottom:1px solid var(--line);margin-bottom:clamp(26px,3vw,40px)}
+.ax__tabs button{display:flex;align-items:center;gap:12px;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:14px 0;color:var(--ink3);cursor:pointer;text-align:left;transition:color .3s,border-color .3s}
+.ax__tabs button b{font:300 clamp(34px,3.2vw,52px)/1 var(--f1)}
+.ax__tabs button span{display:flex;flex-direction:column;gap:4px;font:500 10.5px var(--f2);letter-spacing:.14em;text-transform:uppercase}
+.ax__tabs button small{font:400 13px var(--f2);letter-spacing:0;text-transform:none;color:var(--ink3)}
+.ax__tabs button[aria-selected="true"],.ax__tabs button:hover{color:var(--ink)}.ax__tabs button[aria-selected="true"]{border-bottom-color:var(--ink)}
+.ax__panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:clamp(24px,3.5vw,56px);align-items:start}
+.ax__more{margin:18px 0 0}
+.galgrp+.galgrp{margin-top:clamp(44px,5vw,76px)}
+.galgrp__h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin:0 0 18px;font:300 clamp(28px,2.6vw,40px)/1.1 var(--f1)}
+.galgrp__h small{font:500 10.5px var(--f2);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+.gal--rooms .gal__item,.gal--rooms .gal__item:nth-child(n){grid-column:span 2}
+.gal--plans .gal__item--p3d .gal__img{background:#fff;object-fit:contain}
+@media (max-width:980px){.apt__top,.ax__panel{grid-template-columns:1fr}.rooms,.ax .rooms{grid-template-columns:repeat(2,minmax(0,1fr))}.sold{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.rooms,.ax .rooms,.sold{grid-template-columns:1fr}.ax__tabs{gap:0 22px}.ax__tabs button small{display:none}}
