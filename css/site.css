@@ -387,3 +387,12 @@ background:linear-gradient(90deg,rgba(8,8,8,.8) 0,rgba(8,8,8,.62) 20%,rgba(8,8,8
 @media (max-width:1680px){.brand__name small{display:none}}
 @media (min-width:1301px) and (max-width:1480px){.nav{gap:22px}.nav__menu{gap:22px}.nav__menu a{letter-spacing:.14em}}
 @media (max-width:760px){.rooms--4 .room.gal__item:nth-child(4),.rooms--2 .room.gal__item:nth-child(2){grid-column:1/-1;aspect-ratio:16/10}}
+/* 13.12 evening: floor plans one beside the other (the gallery pattern squeezed them), captions readable on light frames, phone: larger small print and touch areas */
+.floors .floor:nth-child(n){grid-column:auto}.floors .floor span{background:none;padding:0;margin-top:12px;color:#4c4c4c}.floors .floor img{display:block;width:100%;height:auto}
+.bleed::after{content:"";position:absolute;left:0;right:0;bottom:0;height:min(150px,45%);background:linear-gradient(0deg,rgba(0,0,0,.62),rgba(0,0,0,0));pointer-events:none}.bleed figcaption{z-index:1}
+.dn button,.pv__tabs button{position:relative}.dn button::after,.pv__tabs button::after{content:"";position:absolute;inset:-9px -2px}
+@media (max-width:980px){.st,.tbc,.step__tags li,.pv__tabs button,.hero__stats span,.facts dt,.table th,.filters button,.tabs button,.tabs button small,.gal__item span,.galgrp__h small,.apt__intcap,.fx__tab span,.fx__tab small,.ax__tabs button span,.form label,.foot__h,.bleed figcaption,.chap__n,.chap__time,.film__cap,.axp figcaption,.floors .floor span{font-size:11px}.gal__item .room__cap{font-size:17px}.foot a{display:inline-block;padding:3px 0}}
+@media (max-width:980px){.lang a{font-size:12px;position:relative}.lang a::after{content:"";position:absolute;inset:-10px -5px}}
+@media (max-width:620px){.lang a{font-size:13px}}
+@media (max-width:620px){.table th{padding:14px 5px;letter-spacing:.06em}.table th:first-child{white-space:nowrap}.table td{padding:16px 5px;font-size:14px}.table th:first-child,.table td:first-child{padding-left:0}.table th:nth-child(5),.table td:nth-child(5){padding-right:0;text-align:right}.table .st{letter-spacing:.06em;padding:6px 9px;font-size:10.5px;white-space:nowrap}}
+@media (max-height:520px) and (orientation:landscape){.hero{min-height:360px}.hero__title{font-size:clamp(40px,8vw,72px);margin-bottom:10px}.hero__acts{margin-top:16px}.hero__acts .btn{padding-top:13px;padding-bottom:13px}.hero__body{bottom:74px}.hero__play{bottom:74px}.hero__stats{grid-template-columns:repeat(4,1fr)}.hero__stats div{padding:10px 14px;border-bottom:0!important}.phero .hero__body{bottom:40px}.phero{min-height:300px}}

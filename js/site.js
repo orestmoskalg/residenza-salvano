@@ -13,7 +13,13 @@
 
   // mobile menu
   const t = document.querySelector(".nav__toggle"), m = document.getElementById("menu");
-  if (t && m) t.addEventListener("click", () => { const o = m.classList.toggle("open"); t.setAttribute("aria-expanded", String(o)); });
+  if (t && m) {
+    const menu = o => { m.classList.toggle("open", o); t.setAttribute("aria-expanded", String(o)); };
+    t.addEventListener("click", () => menu(!m.classList.contains("open")));
+    // Escape, a tap beside the menu or a link of the menu closes it
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && m.classList.contains("open")) { menu(false); t.focus(); } });
+    document.addEventListener("click", e => { if (m.classList.contains("open") && !t.contains(e.target) && (!m.contains(e.target) || e.target.closest("a"))) menu(false); });
+  }
 
   // another language: the same place of the page
   $$(".lang a").forEach(a => a.addEventListener("click", () => { a.href = a.getAttribute("href").split(/[?#]/)[0] + location.search + location.hash; }));
@@ -266,11 +272,25 @@
       if (x0 === null) return; const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null;
       if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.4) { swiped = true; hand(cur + (dx < 0 ? 1 : -1)); }
     }, { passive: true });
+    // the same drag with a mouse
+    let mx = null, my = 0;
+    box.addEventListener("dragstart", e => e.preventDefault());
+    box.addEventListener("mousedown", e => { if (e.button === 0) { mx = e.clientX; my = e.clientY; swiped = false; } });
+    addEventListener("mouseup", e => {
+      if (mx === null) return; const dx = e.clientX - mx, dy = e.clientY - my; mx = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.4) { swiped = true; setTimeout(() => { swiped = false; }, 0); hand(cur + (dx < 0 ? 1 : -1)); }
+    });
     box.addEventListener("click", e => { if (swiped) { e.preventDefault(); e.stopPropagation(); swiped = false; } else if (e.target.closest(".axs")) { done = true; plan(); } }, true);
     box.addEventListener("mouseenter", () => { hover = true; plan(); }); box.addEventListener("mouseleave", () => { hover = false; plan(); });
     box.addEventListener("focusin", e => { if (e.target.matches(":focus-visible")) { done = true; plan(); } });
     if ("IntersectionObserver" in window) new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; plan(); }, { threshold: .5 }).observe(box);
   });
+  // the first room of every apartment is fetched as the section comes near: a tab never opens on an empty frame
+  const firsts = $$("[data-rooms]").map(g => $$(".axs.is-on img", g)[0]).filter(Boolean);
+  if (firsts.length && "IntersectionObserver" in window) {
+    const near = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { near.disconnect(); firsts.forEach(i => { i.loading = "eager"; }); } }, { rootMargin: "1200px 0px" });
+    near.observe(document.getElementById("interni") || firsts[0]);
+  }
   // lightbox (PhotoSwipe) for every .lb group; data-pswp-srcset holds AVIF files up to 3840, a browser without AVIF gets the JPG of the link
   let avif = true;
   { const i = new Image(); i.onerror = () => { avif = false; }; i.src = "data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADrbWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAAAAAAAOcGl0bQAAAAAAAQAAAB5pbG9jAAAAAEQAAAEAAQAAAAEAAAETAAAAJQAAAChpaW5mAAAAAAABAAAAGmluZmUCAAAAAAEAAGF2MDFDb2xvcgAAAABqaXBycAAAAEtpcGNvAAAAFGlzcGUAAAAAAAAABAAAAAQAAAAQcGl4aQAAAAADCAgIAAAADGF2MUOBAAwAAAAAE2NvbHJuY2x4AAEADQAGgAAAABdpcG1hAAAAAAAAAAEAAQQBAoMEAAAALW1kYXQSAAoIGAR9ogIaDQgyFxTHh4ZlAgggnlAAAAD2b2M9SPG6ZHSs"; }
