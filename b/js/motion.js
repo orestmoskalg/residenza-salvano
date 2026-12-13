@@ -37,7 +37,7 @@
   const tg = document.querySelector(".nav__toggle"), menu = document.getElementById("menu");
   if (tg && nav && menu) tg.addEventListener("click", () => {
     const open = menu.classList.contains("open");                 // site.js already toggled it
-    nav.classList.toggle("menu-open", open); tg.textContent = open ? "Chiudi" : "Menu";
+    nav.classList.toggle("menu-open", open); tg.textContent = open ? ({ en: "Close", de: "Schließen", fr: "Fermer" }[document.documentElement.lang] || "Chiudi") : "Menu";
     if (lenis) open ? lenis.stop() : lenis.start();
   });
   $$("#menu a").forEach(a => a.addEventListener("click", () => { if (lenis) lenis.start(); }));

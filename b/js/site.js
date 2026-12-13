@@ -3,10 +3,20 @@
 (() => {
   const root = document.documentElement;
   const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
+  // words of the script in the language of the page (it / en / de / fr): play video, pause video, pause, play, CSV name, mail labels, "any", mail subject
+  const W = {
+    it: ["Riproduci il video", "Metti in pausa il video", "Pausa", "Riproduci", "appartamenti", "Nome", "Telefono", "Appartamento", "qualsiasi", "richiesta informazioni"],
+    en: ["Play the video", "Pause the video", "Pause", "Play", "apartments", "Name", "Phone", "Apartment", "any", "enquiry"],
+    de: ["Video abspielen", "Video anhalten", "Pause", "Abspielen", "wohnungen", "Name", "Telefon", "Wohnung", "beliebig", "Anfrage"],
+    fr: ["Lire la vidéo", "Mettre la vidéo en pause", "Pause", "Lire", "appartements", "Nom", "Téléphone", "Appartement", "indifférent", "demande d'informations"]
+  }[root.lang];
 
   // mobile menu
   const t = document.querySelector(".nav__toggle"), m = document.getElementById("menu");
   if (t && m) t.addEventListener("click", () => { const o = m.classList.toggle("open"); t.setAttribute("aria-expanded", String(o)); });
+
+  // another language: the same place of the page
+  $$(".lang a").forEach(a => a.addEventListener("click", () => { a.href = a.getAttribute("href").split(/[?#]/)[0] + location.search + location.hash; }));
 
   // day / evening: [data-sera-*] carries the evening version, the day version is kept in data-giorno-* on first switch
   const dnBtns = $$(".dn button");
@@ -18,8 +28,9 @@
   const applyMode = (mode) => {
     root.setAttribute("data-mode", mode);
     dnBtns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.dn === mode)));
+    $$("source[data-sera-srcset]").forEach(el => swap(el, "srcset", "srcset", mode));
     $$("img[data-sera-src]").forEach(el => { swap(el, "srcset", "srcset", mode); swap(el, "src", "src", mode); swap(el, "alt", "alt", mode); });
-    $$("a[data-sera-href]").forEach(el => { swap(el, "href", "href", mode); swap(el, "data-pswp-width", "w", mode); swap(el, "data-pswp-height", "h", mode); });
+    $$("a[data-sera-href]").forEach(el => { swap(el, "href", "href", mode); swap(el, "data-pswp-srcset", "set", mode); swap(el, "data-pswp-width", "w", mode); swap(el, "data-pswp-height", "h", mode); });
     $$("[data-sera-cap]").forEach(el => {
       if (!el.hasAttribute("data-giorno-cap")) el.setAttribute("data-giorno-cap", el.textContent);
       el.textContent = el.getAttribute(mode === "sera" ? "data-sera-cap" : "data-giorno-cap");
@@ -58,11 +69,13 @@
       v.src = v.dataset.src;
     };
     // loops: load and play while on screen, pause when off screen
+    // 13.12: the pictures of the page come first, a loop starts loading only after the page has loaded
+    const ready = new Promise(r => { if (document.readyState === "complete") r(); else addEventListener("load", r, { once: true }); });
     const onScreen = (v, hold) => {
       if (!("IntersectionObserver" in window)) return;
-      new IntersectionObserver(es => {
-        if (es[0].isIntersecting) { if (hold && hold()) return; load(v); play(v); } else if (loaded(v)) v.pause();
-      }, { rootMargin: "150px 0px" }).observe(v);
+      ready.then(() => new IntersectionObserver(es => {
+        if (es[es.length - 1].isIntersecting) { if (hold && hold()) return; load(v); play(v); } else if (loaded(v)) v.pause();
+      }, { rootMargin: "150px 0px" }).observe(v));
     };
     const loops = $$(".hero__film, .chap video");
     // the loop fades in over its still once playing; a clip that opens from black (data-in = its baked fade, s) only once the picture is up
@@ -85,7 +98,7 @@
         hv.addEventListener("playing", () => { hb.hidden = false; }, { once: true });
         hb.addEventListener("click", () => {
           const stop = !hv.paused; if (stop) hv.pause(); else play(hv);
-          hb.classList.toggle("is-paused", stop); hb.setAttribute("aria-label", stop ? "Riproduci il video" : "Metti in pausa il video");
+          hb.classList.toggle("is-paused", stop); hb.setAttribute("aria-label", stop ? W[0] : W[1]);
         });
       }
       $$(".chap video").forEach(v => onScreen(v));
@@ -114,8 +127,8 @@
       q(".cine__play").addEventListener("click", () => start(null));
       pp.addEventListener("click", playPause);
       cv.addEventListener("click", playPause);
-      cv.addEventListener("play", () => { cine.classList.add("is-playing"); pp.setAttribute("aria-label", "Pausa"); });
-      cv.addEventListener("pause", () => { cine.classList.remove("is-playing"); pp.setAttribute("aria-label", "Riproduci"); });
+      cv.addEventListener("play", () => { cine.classList.add("is-playing"); pp.setAttribute("aria-label", W[2]); });
+      cv.addEventListener("pause", () => { cine.classList.remove("is-playing"); pp.setAttribute("aria-label", W[3]); });
       cv.addEventListener("ended", () => { cine.classList.remove("is-on"); cur = -1; chaps.forEach(b => b.classList.remove("is-active")); });
       cv.addEventListener("timeupdate", () => {
         if (cv._sw) return;                                   // day / evening file still loading: keep bar, caption and tile as they are
@@ -207,7 +220,7 @@
     const rows = $$(".table tr").map(tr => Array.from(tr.children).slice(0, 5).map(c => '"' + c.textContent.trim().replace(/"/g, '""') + '"').join(";"));
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob(["﻿" + rows.join("\r\n")], { type: "text/csv;charset=utf-8" }));
-    a.download = (document.documentElement.dataset.brand || "residenza").toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + "-appartamenti.csv"; document.body.appendChild(a); a.click(); a.remove();
+    a.download = (document.documentElement.dataset.brand || "residenza").toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + "-" + W[4] + ".csv"; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   });
 
@@ -219,8 +232,8 @@
     form.addEventListener("submit", e => {
       e.preventDefault();
       const d = new FormData(form), to = form.dataset.email || "";
-      const body = `Nome: ${d.get("nome")}\nEmail: ${d.get("email")}\nTelefono: ${d.get("tel")}\nAppartamento: ${d.get("app") || "qualsiasi"}\n\n${d.get("msg")}`;
-      location.href = `mailto:${to}?subject=${encodeURIComponent((document.documentElement.dataset.brand || "Residenza") + " - richiesta informazioni")}&body=${encodeURIComponent(body)}`;
+      const body = `${W[5]}: ${d.get("nome")}\nEmail: ${d.get("email")}\n${W[6]}: ${d.get("tel")}\n${W[7]}: ${d.get("app") || W[8]}\n\n${d.get("msg")}`;
+      location.href = `mailto:${to}?subject=${encodeURIComponent((document.documentElement.dataset.brand || "Residenza") + " - " + W[9])}&body=${encodeURIComponent(body)}`;
     });
   }
 
@@ -258,13 +271,16 @@
     box.addEventListener("focusin", e => { if (e.target.matches(":focus-visible")) { done = true; plan(); } });
     if ("IntersectionObserver" in window) new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; plan(); }, { threshold: .5 }).observe(box);
   });
-  // lightbox (PhotoSwipe) for every .lb group
+  // lightbox (PhotoSwipe) for every .lb group; data-pswp-srcset holds AVIF files up to 3840, a browser without AVIF gets the JPG of the link
+  let avif = true;
+  { const i = new Image(); i.onerror = () => { avif = false; }; i.src = "data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADrbWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAAAAAAAOcGl0bQAAAAAAAQAAAB5pbG9jAAAAAEQAAAEAAQAAAAEAAAETAAAAJQAAAChpaW5mAAAAAAABAAAAGmluZmUCAAAAAAEAAGF2MDFDb2xvcgAAAABqaXBycAAAAEtpcGNvAAAAFGlzcGUAAAAAAAAABAAAAAQAAAAQcGl4aQAAAAADCAgIAAAADGF2MUOBAAwAAAAAE2NvbHJuY2x4AAEADQAGgAAAABdpcG1hAAAAAAAAAAEAAQQBAoMEAAAALW1kYXQSAAoIGAR9ogIaDQgyFxTHh4ZlAgggnlAAAAD2b2M9SPG6ZHSs"; }
   if (document.querySelector(".lb")) {
     const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "vendor/photoswipe.css"; document.head.appendChild(l);
     import("../vendor/photoswipe-lightbox.esm.js").then(({ default: PhotoSwipeLightbox }) => {
       $$(".lb").forEach(g => {
         const lb = new PhotoSwipeLightbox({ gallery: "#" + g.id, children: "a.gal__item:not([hidden])", pswpModule: () => import("../vendor/photoswipe.esm.js"),
           bgOpacity: 0.94, showHideAnimationType: "fade" });
+        lb.addFilter("itemData", d => { if (!avif) { delete d.srcset; } return d; });
         lb.init();
       });
     }).catch(() => {});
