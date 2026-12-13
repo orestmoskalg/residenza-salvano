@@ -224,6 +224,40 @@
     });
   }
 
+  // rooms of an apartment (home page): full-width slider; the names on the frame and the numbers on the drawing switch the same slides.
+  // It turns by itself only while it is in view and until the first action of the visitor (never with reduced motion).
+  $$("[data-rooms]").forEach(g => {
+    const box = $$("[data-slider]", g)[0], slides = $$(".axs", box), marks = $$("button[data-room]", g), num = $$(".axl__n b", box)[0];
+    if (slides.length < 2) return;
+    let cur = 0, timer = 0, seen = false, hover = false, done = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const go = i => {
+      i = (i + slides.length) % slides.length; if (i === cur) return;
+      slides.forEach((s, k) => { s.classList.toggle("was", k === cur); s.classList.toggle("is-on", k === i); });
+      const old = slides[cur]; setTimeout(() => old.classList.remove("was"), 950);
+      cur = i; num.textContent = i + 1;
+      marks.forEach(m => { const on = m.dataset.room === slides[i].dataset.room; m.classList.toggle("is-on", on); on ? m.setAttribute("aria-current", "true") : m.removeAttribute("aria-current"); });
+    };
+    const plan = () => { clearInterval(timer); timer = 0; if (!done && seen && !hover) timer = setInterval(() => { if (!document.hidden) go(cur + 1); }, 6000); };
+    const hand = i => { done = true; plan(); go(i); };
+    marks.forEach(m => m.addEventListener("click", () => {
+      hand(slides.findIndex(s => s.dataset.room === m.dataset.room));
+      if (m.classList.contains("pin")) {
+        if (window.__lenis) window.__lenis.scrollTo(box); else box.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }));
+    $$("[data-go]", box).forEach(b => b.addEventListener("click", () => hand(cur + (b.dataset.go === "n" ? 1 : -1))));
+    box.addEventListener("keydown", e => { const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (d) { e.preventDefault(); hand(cur + d); } });
+    let x0 = null, y0 = 0, swiped = false;
+    box.addEventListener("touchstart", e => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; y0 = e.touches[0].clientY; swiped = false; }, { passive: true });
+    box.addEventListener("touchend", e => {
+      if (x0 === null) return; const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.4) { swiped = true; hand(cur + (dx < 0 ? 1 : -1)); }
+    }, { passive: true });
+    box.addEventListener("click", e => { if (swiped) { e.preventDefault(); e.stopPropagation(); swiped = false; } else if (e.target.closest(".axs")) { done = true; plan(); } }, true);
+    box.addEventListener("mouseenter", () => { hover = true; plan(); }); box.addEventListener("mouseleave", () => { hover = false; plan(); });
+    box.addEventListener("focusin", e => { if (e.target.matches(":focus-visible")) { done = true; plan(); } });
+    if ("IntersectionObserver" in window) new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; plan(); }, { threshold: .5 }).observe(box);
+  });
   // lightbox (PhotoSwipe) for every .lb group
   if (document.querySelector(".lb")) {
     const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "vendor/photoswipe.css"; document.head.appendChild(l);

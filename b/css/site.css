@@ -297,15 +297,13 @@ main > .sec:first-child{padding-top:clamp(140px,16vw,210px)}
 .ax__tabs button span{display:flex;flex-direction:column;gap:4px;font:500 10.5px var(--f2);letter-spacing:.14em;text-transform:uppercase}
 .ax__tabs button small{font:400 13px var(--f2);letter-spacing:0;text-transform:none;color:var(--ink3)}
 .ax__tabs button[aria-selected="true"],.ax__tabs button:hover{color:var(--ink)}.ax__tabs button[aria-selected="true"]{border-bottom-color:var(--ink)}
-.ax__panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:clamp(24px,3.5vw,56px);align-items:start}
-.ax__more{margin:18px 0 0}
 .galgrp+.galgrp{margin-top:clamp(44px,5vw,76px)}
 .galgrp__h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin:0 0 18px;font:300 clamp(28px,2.6vw,40px)/1.1 var(--f1)}
 .galgrp__h small{font:500 10.5px var(--f2);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
 .gal--rooms .gal__item,.gal--rooms .gal__item:nth-child(n){grid-column:span 2}
 .gal--plans .gal__item--p3d .gal__img{background:#fff;object-fit:contain}
-@media (max-width:980px){.apt__top,.ax__panel{grid-template-columns:1fr}.rooms,.ax .rooms{grid-template-columns:repeat(2,minmax(0,1fr))}.sold{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:620px){.rooms,.ax .rooms,.sold{grid-template-columns:1fr}.ax__tabs{gap:0 22px}.ax__tabs button small{display:none}}
+@media (max-width:980px){.apt__top{grid-template-columns:1fr}.rooms{grid-template-columns:repeat(2,minmax(0,1fr))}.sold{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.rooms,.sold{grid-template-columns:1fr}.ax__tabs{gap:0 22px}.ax__tabs button small{display:none}}
 /* 12.12 architecture: every element is a full-width panel, the photograph is its background, dark on the left under the text (light text in both modes) */
 .sec--arch{padding-bottom:0}
 .arch{display:grid;grid-template-columns:1.4fr 1fr;gap:30px clamp(30px,5vw,90px);align-items:end;margin-bottom:clamp(44px,5vw,80px)}
@@ -327,3 +325,43 @@ main > .sec:first-child{padding-top:clamp(140px,16vw,210px)}
 .step__bg::after{background:linear-gradient(0deg,#0a0a0a 0,rgba(10,10,10,.72) 14%,rgba(10,10,10,.12) 40%,rgba(10,10,10,0) 56%),linear-gradient(90deg,rgba(8,8,8,.42),rgba(8,8,8,0) 62%)}
 .step__in{padding-top:calc(min(88vw,56svh) - 64px);padding-bottom:54px}.step__body{max-width:none;gap:16px}.step__thumb{width:min(260px,62vw)}}
 .pv__img:not(.pv__img--svg) img{max-height:min(84vh,860px);object-fit:contain}
+/* 13.12 home page, interiors by apartment: white module in both modes (day palette redeclared here). The rooms are a full-width slider: the frame is
+   the background, a dark shade above it, names and controls on top; then the area, the 3D plan and the numbered drawing on white */
+.sec--white{--ink:#151515;--ink2:#5e5e5e;--ink3:#757575;--line:rgba(21,21,21,.16);--paper:#fff;--paper2:#f2f2f2;--card:#fafafa;--accent:#4a4a4a;--accent2:#7a7a7a;background:#fff;color:var(--ink)}
+.sec--white .prose{max-width:50ch}
+#interni .ax__tabs{margin-bottom:0;border-bottom:0}
+.axl{position:relative;height:min(86vh,56.25vw);height:min(86svh,56.25vw);min-height:560px;background:#0c0c0c;color:#fff;overflow:hidden;touch-action:pan-y;scroll-margin-top:76px}
+.axl__track{position:absolute;inset:0}
+.axl .axs{position:absolute;inset:0;opacity:0;visibility:hidden;-webkit-user-select:none;user-select:none}
+.axs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.axs:hover>img{transform:none}
+.axl .axs.was{opacity:1;visibility:visible}.axl .axs.is-on{opacity:1;visibility:visible;z-index:1;transition:opacity .9s var(--ease)}
+.axl__over{position:absolute;inset:0;z-index:2;pointer-events:none;display:flex;align-items:flex-end;padding-bottom:clamp(26px,3.4vw,52px);
+background:linear-gradient(90deg,rgba(8,8,8,.8) 0,rgba(8,8,8,.62) 20%,rgba(8,8,8,.24) 40%,rgba(8,8,8,.05) 68%),linear-gradient(0deg,rgba(8,8,8,.55),rgba(8,8,8,0) 36%)}
+.axl__over .wrap{width:100%;display:flex;align-items:flex-end;justify-content:space-between;gap:30px}
+.axl__list{text-shadow:0 0 14px rgba(0,0,0,.45);list-style:none;margin:0;padding:0;width:min(330px,40vw)}
+.axl__list button{pointer-events:auto;position:relative;display:flex;align-items:baseline;gap:16px;width:100%;padding:9px 0;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.22);color:rgba(255,255,255,.74);text-align:left;cursor:pointer;font:300 clamp(20px,1.6vw,25px)/1.3 var(--f1);transition:color .3s,padding .5s var(--ease)}
+.axl__list button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:#fff;transform:scaleX(0);transform-origin:0 50%;transition:transform .9s var(--ease)}
+.axl__list button:hover,.axl__list .is-on{color:#fff}.axl__list .is-on{padding-left:12px}.axl__list .is-on::after{transform:none}
+.axl__list i{font:500 11px var(--f2);font-style:normal;min-width:10px;font-variant-numeric:tabular-nums}
+.axl__ctl{display:flex;align-items:center;gap:10px}.axl__n{font:300 20px/1 var(--f1);font-variant-numeric:lining-nums;margin-right:14px;white-space:nowrap}.axl__n b{font-weight:300;font-size:34px}
+.axl__ctl button{pointer-events:auto;width:54px;height:54px;padding:0;display:grid;place-items:center;border:1px solid rgba(255,255,255,.55);border-radius:50%;background:rgba(8,8,8,.28);color:#fff;cursor:pointer;transition:background .3s,color .3s}
+.axl__ctl button:hover{background:#fff;color:#151515}.axl__ctl svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.4}
+.axl button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.ax__plans{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,4fr) minmax(0,4fr);gap:clamp(24px,3.6vw,56px);padding-top:clamp(44px,5vw,78px)}.ax__plans--wide{grid-template-columns:minmax(0,3fr) minmax(0,4.4fr) minmax(0,4.4fr)}@media (min-width:1280px){.ax__more .link{white-space:nowrap}}
+.ax__info{display:flex;flex-direction:column}
+.ax__area{margin:0;font:300 clamp(26px,2.2vw,34px)/1 var(--f1)}.ax__area b{font:300 clamp(72px,7.4vw,118px)/.8 var(--f1);letter-spacing:-.03em;font-variant-numeric:lining-nums}
+.ax__area small{display:block;margin-top:16px;font:400 13px var(--f2);color:var(--ink2)}
+.ax__more{margin:28px 0 0}
+.axp{margin:0;display:flex;flex-direction:column}
+.axp__box{position:relative;display:block}.axp__box img{display:block;width:100%;height:auto}.axp__box .gal__item{display:block}.axp .gal__item:hover>img{transform:none}
+.axp figcaption{margin-top:auto;padding:12px 0 0;font:500 10.5px var(--f2);letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);text-align:center}
+.pin{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;padding:0;border:0;border-radius:50%;background:#fff;color:#151515;font:500 12px/30px var(--f2);text-align:center;cursor:pointer;box-shadow:0 0 0 1px #151515;transition:transform .35s var(--ease),background .3s,color .3s}
+.pin::after{content:"";position:absolute;inset:-7px;border-radius:50%}
+.pin:hover,.pin.is-on{background:#151515;color:#fff}.pin.is-on{transform:scale(1.18);box-shadow:0 0 0 3px #fff;z-index:1}
+@media (prefers-reduced-motion:no-preference){.axs.is-on img{animation:axz 9s var(--ease) both}@keyframes axz{from{transform:scale(1.05)}to{transform:none}}}
+@media (prefers-reduced-motion:reduce){.axl .axs.is-on,.axl__list button,.axl__list button::after,.pin{transition:none}}
+@media (max-width:980px){.ax__plans,.ax__plans--wide{grid-template-columns:1fr 1fr}.ax__info{grid-column:1/-1;flex-direction:row;align-items:flex-end;justify-content:space-between;gap:24px}.ax__more{margin:0}}
+@media (max-width:620px){.axl{height:118vw;min-height:420px}.axl__over{background:linear-gradient(0deg,rgba(8,8,8,.82) 0,rgba(8,8,8,.5) 26%,rgba(8,8,8,.06) 58%,rgba(8,8,8,.12))}
+.axl__list{width:auto;flex:1}.axl__list li:not(:has(.is-on)){display:none}.axl__list button,.axl__list .is-on{padding:0;border:0;font-size:27px;line-height:1.1;pointer-events:none}.axl__list button::after{display:none}.axl__list i{display:none}
+.axl__over .wrap{gap:14px}.axl__ctl{gap:8px}.axl__n{margin-right:4px;font-size:16px}.axl__n b{font-size:24px}.axl__ctl button{width:46px;height:46px}
+.ax__plans,.ax__plans--wide{grid-template-columns:1fr}.ax__info{flex-direction:column;align-items:flex-start}}
