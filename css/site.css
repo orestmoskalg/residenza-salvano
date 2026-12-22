@@ -289,7 +289,7 @@ main > .sec:first-child{padding-top:clamp(140px,16vw,210px)}
 .sold{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:clamp(30px,4vw,50px)}
 .sold__item{background:var(--card);padding:16px;box-shadow:0 1px 0 var(--line)}.sold__item.hide{display:none}
 .sold__plan{background:#f8f8f8;padding:10px}.sold__plan img{width:100%;opacity:.55}
-.sold__txt{margin:14px 0 12px}.sold__txt b{display:block;font:300 24px/1.1 var(--f1)}.sold__txt span{font-size:13px;color:var(--ink2)}
+.sold__txt{margin:14px 0 12px}.sold__txt b{display:block;font:300 24px/1.1 var(--f1)}.sold__txt span{font-size:13px;color:var(--ink2)}.sold__txt .sold__d{display:block;margin-top:6px;color:var(--ink)}.sold__d i{font-style:normal;color:var(--ink2)}
 .ax{margin-top:clamp(40px,5vw,70px)}
 .ax__tabs{display:flex;flex-wrap:wrap;gap:0 34px;border-bottom:1px solid var(--line);margin-bottom:clamp(26px,3vw,40px)}
 .ax__tabs button{display:flex;align-items:center;gap:12px;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:14px 0;color:var(--ink3);cursor:pointer;text-align:left;transition:color .3s,border-color .3s}
