@@ -249,7 +249,8 @@
     const box = $$("[data-slider]", g)[0], slides = $$(".axs", box), marks = $$("button[data-room]", g), num = $$(".axl__n b", box)[0];
     if (slides.length < 2) return;
     let cur = 0, shown = 0, timer = 0, seen = false, hover = false, done = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    // 22.12: a frame is shown only when its picture is ready (until then the present one stays), the next one is fetched in advance: never an empty slide
+    // 22.12: the next picture is fetched in advance; a frame waits for its picture at most .3 s and then opens on its small blurred copy (the slide background): never an empty slide.
+    // The name, the number and the frame change together, so on a slow line a room is never signed with the name of another one
     const fetchPic = i => { const p = $$("img", slides[(i + slides.length) % slides.length])[0]; p.loading = "eager"; return p; };
     const picReady = i => { const p = fetchPic(i);
       return (p.complete ? Promise.resolve() : new Promise(r => ["load", "error"].forEach(e => p.addEventListener(e, r, { once: true })))).then(() => p.decode()).catch(() => {}); };
@@ -257,13 +258,14 @@
       if (i !== cur || i === shown) return;                          // another room was chosen meanwhile
       const old = slides[shown]; shown = i;
       slides.forEach((s, k) => { s.classList.toggle("was", s === old); s.classList.toggle("is-on", k === i); });
+      num.textContent = i + 1;
+      marks.forEach(m => { const on = m.dataset.room === slides[i].dataset.room; m.classList.toggle("is-on", on); on ? m.setAttribute("aria-current", "true") : m.removeAttribute("aria-current"); });
       setTimeout(() => { if (slides[shown] !== old) old.classList.remove("was"); }, 950);
       fetchPic(i + 1);
     };
     const go = i => {
       i = (i + slides.length) % slides.length; if (i === cur) return;
-      cur = i; num.textContent = i + 1; picReady(i).then(() => show(i));
-      marks.forEach(m => { const on = m.dataset.room === slides[i].dataset.room; m.classList.toggle("is-on", on); on ? m.setAttribute("aria-current", "true") : m.removeAttribute("aria-current"); });
+      cur = i; Promise.race([picReady(i), new Promise(r => setTimeout(r, 300))]).then(() => show(i));
     };
     const plan = () => { clearInterval(timer); timer = 0; if (!done && seen && !hover) timer = setInterval(() => { const p = fetchPic(cur + 1); if (!document.hidden && cur === shown && p.complete && p.naturalWidth) go(cur + 1); }, 6000); };
     const hand = i => { done = true; plan(); go(i); };

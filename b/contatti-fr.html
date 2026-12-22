@@ -9,7 +9,7 @@
 <script>document.documentElement.classList.add('js');try{var m=localStorage.getItem('salvano-mode');if(m==='giorno'||m==='sera')document.documentElement.setAttribute('data-mode',m)}catch(e){}window.svMode=function(){var r=document.documentElement,m=r.getAttribute('data-mode'),q=function(s,f){Array.prototype.forEach.call(document.querySelectorAll(s),f)};if(m===r.getAttribute('data-built'))return;var set=function(e,a,k){var v=e.getAttribute('data-'+m+'-'+k);if(v!==null&&e.getAttribute(a)!==v)e.setAttribute(a,v)};q('.hero__img',function(i){if(!i.hasAttribute('data-'+m+'-src')||i.getAttribute('src')===i.getAttribute('data-'+m+'-src'))return;var n=i.parentNode.nodeName==='PICTURE'?i.parentNode:i,c=n.cloneNode(true),t=c.nodeName==='IMG'?[c]:[].slice.call(c.children);t.forEach(function(e){set(e,'srcset','srcset');set(e,'src','src')});n.parentNode.replaceChild(c,n)});q('source[data-'+m+'-srcset]',function(e){set(e,'srcset','srcset')});q('img[data-'+m+'-src]',function(e){set(e,'src','src')});q('.dn button',function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-dn')===m))})};</script>
 <link rel="preload" href="vendor/fonts/cormorant-garamond-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="vendor/fonts/cormorant-garamond-latin-300-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="vendor/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=2212c">
+<link rel="stylesheet" href="css/site.css?v=2212d">
 <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="it" href="contatti.html">
 <link rel="alternate" hreflang="en" href="contatti-en.html">
@@ -52,7 +52,7 @@
 <script src="vendor/gsap.min.js" defer></script>
 <script src="vendor/ScrollTrigger.min.js" defer></script>
 <script src="vendor/lenis.min.js" defer></script>
-<script src="js/site.js?v=2212c" defer></script>
-<script src="js/motion.js?v=2212c" defer></script>
+<script src="js/site.js?v=2212d" defer></script>
+<script src="js/motion.js?v=2212d" defer></script>
 </body>
 </html>
