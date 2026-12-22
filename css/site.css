@@ -324,7 +324,7 @@ main > .sec:first-child{padding-top:clamp(140px,16vw,210px)}
 .step{min-height:0;align-items:start}.step__bg{bottom:auto;height:min(88vw,56svh)}
 .step__bg::after{background:linear-gradient(0deg,#0a0a0a 0,rgba(10,10,10,.72) 14%,rgba(10,10,10,.12) 40%,rgba(10,10,10,0) 56%),linear-gradient(90deg,rgba(8,8,8,.42),rgba(8,8,8,0) 62%)}
 .step__in{padding-top:calc(min(88vw,56svh) - 64px);padding-bottom:54px}.step__body{max-width:none;gap:16px}.step__thumb{width:min(260px,62vw)}}
-.pv__img:not(.pv__img--svg) img{max-height:min(84vh,860px);object-fit:contain}
+.pv__img img{max-height:min(84vh,860px);object-fit:contain}
 /* 13.12 home page, interiors by apartment: white module in both modes (day palette redeclared here). The rooms are a full-width slider: the frame is
    the background, a dark shade above it, names and controls on top; then the area, the 3D plan and the numbered drawing on white */
 .sec--white{--ink:#151515;--ink2:#5e5e5e;--ink3:#757575;--line:rgba(21,21,21,.16);--paper:#fff;--paper2:#f2f2f2;--card:#fafafa;--accent:#4a4a4a;--accent2:#7a7a7a;background:#fff;color:var(--ink)}
