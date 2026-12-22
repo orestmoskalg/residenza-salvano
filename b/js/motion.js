@@ -23,15 +23,17 @@
 
   // ---- nav: solid after the hero, hides on the way down, back on the way up; menu overlay
   const nav = document.getElementById("nav"), hasHero = body.classList.contains("has-hero");
-  let lastY = scrollY;
+  // 22.12: it changes only after a clear move of 14 px the other way. Smooth scrolling ends in steps of 1-2 px, and comparing neighbouring steps made the header blink
+  let turnY = scrollY, off = false;
   const onScroll = () => {
-    const y = scrollY;
-    if (nav) {
-      if (hasHero) nav.classList.toggle("is-solid", y > innerHeight * 0.72);
-      nav.classList.toggle("is-hidden", y > 260 && y > lastY + 2 && !nav.classList.contains("menu-open"));
-      if (y < lastY - 2) nav.classList.remove("is-hidden");
-    }
-    lastY = y;
+    const y = Math.max(0, scrollY);
+    if (!nav) return;
+    if (hasHero) nav.classList.toggle("is-solid", y > innerHeight * 0.72);
+    turnY = off ? Math.max(turnY, y) : Math.min(turnY, y);         // the furthest point in the present direction
+    if (y <= 260 || nav.classList.contains("menu-open")) { off = false; turnY = y; }
+    else if (!off && y - turnY > 14) { off = true; turnY = y; }
+    else if (off && turnY - y > 14) { off = false; turnY = y; }
+    nav.classList.toggle("is-hidden", off);
   };
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
   const tg = document.querySelector(".nav__toggle"), menu = document.getElementById("menu");
@@ -61,7 +63,7 @@
     walk(el);
     $$(".w", el).forEach((w, i) => { w.style.transitionDelay = (i * 0.045).toFixed(3) + "s"; });
   };
-  const rises = $$(".rise");
+  const rises = $$(".rise").filter(el => !el.closest("main > :first-child"));   // the first screen is already on view: its heading appears by css, once
   if (!reduce) { rises.forEach(split); io(rises, el => el.classList.add("is-in")); } else rises.forEach(el => el.classList.add("is-in"));
 
   // ---- image masks
@@ -139,9 +141,12 @@
   $$(".cmp").forEach(c => {
     const r = c.querySelector("input"); if (!r) return;
     const set = () => c.style.setProperty("--x", r.value + "%"); r.addEventListener("input", set); set();
-    if (!reduce && G && ST) {                                  // a short hint sweep the first time it comes into view
+    if (!reduce && G && ST) {                                  // a short hint the first time it comes into view: from the middle, aside and back (no jump)
       const o = { v: 50 };
-      ST.create({ trigger: c, start: "top 70%", once: true, onEnter: () => G.fromTo(o, { v: 78 }, { v: 50, duration: 1.6, ease: "power3.inOut", onUpdate: () => { r.value = o.v; set(); } }) });
+      ST.create({ trigger: c, start: "top 70%", once: true, onEnter: () => {
+        const tw = G.to(o, { v: 66, duration: 0.9, ease: "sine.inOut", yoyo: true, repeat: 1, onUpdate: () => { r.value = o.v; set(); } });
+        r.addEventListener("pointerdown", () => tw.kill(), { once: true });
+      } });
     }
   });
 
@@ -152,21 +157,6 @@
     const dist = () => Math.max(0, track.scrollWidth - innerWidth);
     G.to(track, { x: () => -dist(), ease: "none",
       scrollTrigger: { trigger: hs, start: "top top", end: () => "+=" + dist(), pin: true, scrub: 0.6, invalidateOnRefresh: true, anticipatePin: 1 } });
-  }
-
-  // ---- page change: a short curtain between pages of the site
-  const cur = document.querySelector(".curtain");
-  if (cur && !reduce) {
-    root.classList.add("is-entering");
-    requestAnimationFrame(() => requestAnimationFrame(() => { root.classList.remove("is-entering"); root.classList.add("is-entered"); }));
-    addEventListener("pageshow", e => { if (e.persisted) { cur.classList.remove("is-out"); root.classList.remove("is-entering"); } });
-    document.addEventListener("click", e => {
-      const a = e.target.closest("a"); if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      const href = a.getAttribute("href") || "";
-      if (a.target || a.hasAttribute("download") || a.classList.contains("gal__item") || !/^[\w-]+\.html([?#].*)?$/.test(href)) return;
-      if (href.split("#")[0] === location.pathname.split("/").pop()) return;
-      e.preventDefault(); cur.classList.add("is-out"); setTimeout(() => { location.href = href; }, 520);
-    });
   }
 
   // images and fonts change heights: let ScrollTrigger measure again

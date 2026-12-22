@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Contatti · Residenza Salvano</title>
 <meta name="description" content="Contatti e richieste per la Residenza Salvano.">
-<script>document.documentElement.classList.add('js');try{var m=localStorage.getItem('salvano-mode');if(m==='giorno'||m==='sera')document.documentElement.setAttribute('data-mode',m)}catch(e){}</script>
+<script>document.documentElement.classList.add('js');try{var m=localStorage.getItem('salvano-mode');if(m==='giorno'||m==='sera')document.documentElement.setAttribute('data-mode',m)}catch(e){}window.svMode=function(){var r=document.documentElement,m=r.getAttribute('data-mode'),q=function(s,f){Array.prototype.forEach.call(document.querySelectorAll(s),f)};if(m===r.getAttribute('data-built'))return;var set=function(e,a,k){var v=e.getAttribute('data-'+m+'-'+k);if(v!==null&&e.getAttribute(a)!==v)e.setAttribute(a,v)};q('.hero__img',function(i){if(!i.hasAttribute('data-'+m+'-src')||i.getAttribute('src')===i.getAttribute('data-'+m+'-src'))return;var n=i.parentNode.nodeName==='PICTURE'?i.parentNode:i,c=n.cloneNode(true),t=c.nodeName==='IMG'?[c]:[].slice.call(c.children);t.forEach(function(e){set(e,'srcset','srcset');set(e,'src','src')});n.parentNode.replaceChild(c,n)});q('source[data-'+m+'-srcset]',function(e){set(e,'srcset','srcset')});q('img[data-'+m+'-src]',function(e){set(e,'src','src')});q('.dn button',function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-dn')===m))})};</script>
 <link rel="preload" href="vendor/fonts/cormorant-garamond-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="vendor/fonts/cormorant-garamond-latin-300-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="vendor/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=2212b">
+<link rel="stylesheet" href="css/site.css?v=2212c">
 <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="it" href="contatti.html">
 <link rel="alternate" hreflang="en" href="contatti-en.html">
@@ -25,7 +25,7 @@
   <nav class="lang" aria-label="Lingua"><a href="contatti.html" hreflang="it" lang="it" title="Italiano" aria-current="true">IT</a><a href="contatti-en.html" hreflang="en" lang="en" title="English">EN</a><a href="contatti-de.html" hreflang="de" lang="de" title="Deutsch">DE</a><a href="contatti-fr.html" hreflang="fr" lang="fr" title="Français">FR</a></nav>
   <a class="nav__cta" href="contatti.html">Richiedi info</a>
   <button class="nav__toggle" aria-expanded="false" aria-controls="menu">Menu</button>
-</header>
+</header><script>svMode()</script>
 <main id="main">
 
 <section class="sec"><div class="wrap grid2">
@@ -34,12 +34,12 @@
     <label>Nome<input name="nome" required autocomplete="name"></label>
     <label>Email<input name="email" type="email" required autocomplete="email"></label>
     <label>Telefono<input name="tel" type="tel" autocomplete="tel"></label>
-    <label>Appartamento<select name="app"><option value="">Qualsiasi</option><option value="1">Appartamento 1 · Piano terra</option><option value="2">Appartamento 2 · Piano terra</option><option value="3">Appartamento 3 · Piano terra</option><option value="7">Appartamento 7 · Piano secondo</option><option value="9">Appartamento 9 · Piano secondo</option></select></label>
+    <label>Appartamento<select name="app"><option value="">Qualsiasi</option><option value="1">Appartamento 1 · Piano terra</option><option value="2">Appartamento 2 · Piano terra</option><option value="3">Appartamento 3 · Piano terra</option><option value="4">Appartamento 4 · Piano primo</option><option value="5">Appartamento 5 · Piano primo</option><option value="6">Appartamento 6 · Piano primo</option><option value="7">Appartamento 7 · Piano secondo</option><option value="8">Appartamento 8 · Piano secondo</option><option value="9">Appartamento 9 · Piano secondo</option></select></label>
     <label class="form__wide">Messaggio<textarea name="msg" rows="4"></textarea></label>
     <p class="form__wide form__note">Il modulo apre il programma di posta con un messaggio per info@tomassinicostruzioni.it.</p>
     <button class="btn" type="submit">Invia richiesta</button>
   </form></div></section>
-</main>
+</main><script>svMode()</script>
 <footer class="foot">
   <p class="foot__big" aria-hidden="true">Residenza <em>Salvano</em></p>
   <div class="foot__in">
@@ -49,11 +49,10 @@
     <div class="foot__legal"><p class="foot__h">Note</p><p>Immagini di progetto e planimetrie hanno carattere illustrativo e non costituiscono elemento contrattuale. Arredi indicativi. Superfici lorde indicative.</p></div>
   </div>
 </footer>
-<div class="curtain" aria-hidden="true"></div>
 <script src="vendor/gsap.min.js" defer></script>
 <script src="vendor/ScrollTrigger.min.js" defer></script>
 <script src="vendor/lenis.min.js" defer></script>
-<script src="js/site.js?v=2212b" defer></script>
-<script src="js/motion.js?v=2212b" defer></script>
+<script src="js/site.js?v=2212c" defer></script>
+<script src="js/motion.js?v=2212c" defer></script>
 </body>
 </html>

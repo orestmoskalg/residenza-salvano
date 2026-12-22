@@ -29,7 +29,8 @@
   const swap = (el, attr, key, mode) => {
     const sera = el.getAttribute("data-sera-" + key); if (sera === null) return;
     if (!el.hasAttribute("data-giorno-" + key)) el.setAttribute("data-giorno-" + key, el.getAttribute(attr) || "");
-    el.setAttribute(attr, mode === "sera" ? sera : el.getAttribute("data-giorno-" + key));
+    const v = mode === "sera" ? sera : el.getAttribute("data-giorno-" + key);
+    if (el.getAttribute(attr) !== v) el.setAttribute(attr, v);     // the same picture is not loaded again
   };
   const applyMode = (mode) => {
     root.setAttribute("data-mode", mode);
@@ -110,7 +111,7 @@
       $$(".chap video").forEach(v => onScreen(v));
     }
 
-    // the film: own player, chapter captions over the picture, dip at chapter changes, chapter tiles jump the film
+    // the film: own player, chapter captions over the picture, chapter tiles jump the film
     const cine = document.getElementById("cine");
     if (cine) {
       const q = s => cine.querySelector(s);
@@ -127,7 +128,6 @@
         cap.classList.remove("is-on"); void cap.offsetWidth; cap.classList.add("is-on");
         clearTimeout(capTimer); capTimer = setTimeout(() => cap.classList.remove("is-on"), 5200);
       };
-      const dip = () => { cine.classList.remove("is-dip"); void cine.offsetWidth; cine.classList.add("is-dip"); };
       const start = t => { load(cv); cine.classList.add("is-on"); ready(() => { if (t != null) cv.currentTime = t; play(cv); }); };
       const playPause = () => { if (cv.paused) start(null); else cv.pause(); };
       q(".cine__play").addEventListener("click", () => start(null));
@@ -141,7 +141,7 @@
         const d = cv.duration || dur0, t = cv.currentTime;
         let i = 0; CH.forEach((c, k) => { if (t >= c.t) i = k; });
         fill.style.width = (t / d * 100) + "%"; tEl.textContent = mmss(t) + " / " + mmss(d); track.setAttribute("aria-valuenow", String(Math.round(t)));
-        if (i !== cur) { if (cur !== -1) dip(); cur = i; showCap(i); chaps.forEach((b, k) => b.classList.toggle("is-active", k === i)); }
+        if (i !== cur) { cur = i; showCap(i); chaps.forEach((b, k) => b.classList.toggle("is-active", k === i)); }
       });
       track.addEventListener("click", e => {
         const r = track.getBoundingClientRect(), f = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
@@ -248,15 +248,24 @@
   $$("[data-rooms]").forEach(g => {
     const box = $$("[data-slider]", g)[0], slides = $$(".axs", box), marks = $$("button[data-room]", g), num = $$(".axl__n b", box)[0];
     if (slides.length < 2) return;
-    let cur = 0, timer = 0, seen = false, hover = false, done = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let cur = 0, shown = 0, timer = 0, seen = false, hover = false, done = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // 22.12: a frame is shown only when its picture is ready (until then the present one stays), the next one is fetched in advance: never an empty slide
+    const fetchPic = i => { const p = $$("img", slides[(i + slides.length) % slides.length])[0]; p.loading = "eager"; return p; };
+    const picReady = i => { const p = fetchPic(i);
+      return (p.complete ? Promise.resolve() : new Promise(r => ["load", "error"].forEach(e => p.addEventListener(e, r, { once: true })))).then(() => p.decode()).catch(() => {}); };
+    const show = i => {
+      if (i !== cur || i === shown) return;                          // another room was chosen meanwhile
+      const old = slides[shown]; shown = i;
+      slides.forEach((s, k) => { s.classList.toggle("was", s === old); s.classList.toggle("is-on", k === i); });
+      setTimeout(() => { if (slides[shown] !== old) old.classList.remove("was"); }, 950);
+      fetchPic(i + 1);
+    };
     const go = i => {
       i = (i + slides.length) % slides.length; if (i === cur) return;
-      slides.forEach((s, k) => { s.classList.toggle("was", k === cur); s.classList.toggle("is-on", k === i); });
-      const old = slides[cur]; setTimeout(() => old.classList.remove("was"), 950);
-      cur = i; num.textContent = i + 1;
+      cur = i; num.textContent = i + 1; picReady(i).then(() => show(i));
       marks.forEach(m => { const on = m.dataset.room === slides[i].dataset.room; m.classList.toggle("is-on", on); on ? m.setAttribute("aria-current", "true") : m.removeAttribute("aria-current"); });
     };
-    const plan = () => { clearInterval(timer); timer = 0; if (!done && seen && !hover) timer = setInterval(() => { if (!document.hidden) go(cur + 1); }, 6000); };
+    const plan = () => { clearInterval(timer); timer = 0; if (!done && seen && !hover) timer = setInterval(() => { const p = fetchPic(cur + 1); if (!document.hidden && cur === shown && p.complete && p.naturalWidth) go(cur + 1); }, 6000); };
     const hand = i => { done = true; plan(); go(i); };
     marks.forEach(m => m.addEventListener("click", () => {
       hand(slides.findIndex(s => s.dataset.room === m.dataset.room));
@@ -283,7 +292,7 @@
     box.addEventListener("click", e => { if (swiped) { e.preventDefault(); e.stopPropagation(); swiped = false; } else if (e.target.closest(".axs")) { done = true; plan(); } }, true);
     box.addEventListener("mouseenter", () => { hover = true; plan(); }); box.addEventListener("mouseleave", () => { hover = false; plan(); });
     box.addEventListener("focusin", e => { if (e.target.matches(":focus-visible")) { done = true; plan(); } });
-    if ("IntersectionObserver" in window) new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; plan(); }, { threshold: .5 }).observe(box);
+    if ("IntersectionObserver" in window) new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; if (seen) fetchPic(shown + 1); plan(); }, { threshold: .5 }).observe(box);
   });
   // the first room of every apartment is fetched as the section comes near: a tab never opens on an empty frame
   const firsts = $$("[data-rooms]").map(g => $$(".axs.is-on img", g)[0]).filter(Boolean);
