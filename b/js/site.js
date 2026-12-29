@@ -223,7 +223,7 @@
   // apartment table as CSV (semicolon separated, opens in Excel with Italian settings)
   const dl = document.getElementById("dl-csv");
   if (dl) dl.addEventListener("click", () => {
-    const rows = $$(".table tr").map(tr => Array.from(tr.children).slice(0, 5).map(c => '"' + c.textContent.trim().replace(/"/g, '""') + '"').join(";"));
+    const rows = $$(".table tr").map(tr => Array.from(tr.children).slice(0, -1).map(c => '"' + c.textContent.trim().replace(/"/g, '""') + '"').join(";"));
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob(["﻿" + rows.join("\r\n")], { type: "text/csv;charset=utf-8" }));
     a.download = (document.documentElement.dataset.brand || "residenza").toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + "-" + W[4] + ".csv"; document.body.appendChild(a); a.click(); a.remove();
